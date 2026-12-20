@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RenoBNR 2026.2 — محطة برمجة وحدات رأس السيارات | RENOTECH</title>
+<meta name="description" content="RenoBNR محطة عمل احترافية لفنيي برمجة شاشات السيارات الصينية: ADB وFastboot وGeely وJetour واستعادة النظام — تحديثات فورية وتحقق SHA-256." />
+<style>
+  :root{
+    --bg:#0b0c0e; --bg2:#101216; --card:#171a1f; --card2:#1d2129;
+    --line:#2b303a; --line2:#3a4150;
+    --amber:#f2b430; --amber2:#ffc95e; --amber-deep:#3e2e10;
+    --ink:#f4f0e6; --muted:#a9a494; --faint:#6f6a5c;
+    --ok:#34d399; --blue:#38bdf8; --red:#f87171;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(1000px 480px at 85% -10%, rgba(242,180,48,.09), transparent 60%),
+      radial-gradient(800px 400px at 10% 110%, rgba(56,189,248,.05), transparent 60%);
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  a{color:var(--amber);text-decoration:none}
+  a:hover{color:var(--amber2)}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(11,12,14,.82);border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em}
+  .brand .dot{width:10px;height:10px;border-radius:3px;background:var(--amber);box-shadow:0 0 14px var(--amber)}
+  .brand small{color:var(--muted);font-weight:600;letter-spacing:.05em}
+  nav.links{display:flex;gap:22px;align-items:center}
+  nav.links a{color:var(--muted);font-size:14px;font-weight:600}
+  nav.links a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 22px;border-radius:10px;font-weight:700;font-size:14.5px;
+    border:1px solid var(--line2);color:var(--ink);background:var(--card2);
+    transition:transform .15s,box-shadow .15s,border-color .15s;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-1px);border-color:var(--amber)}
+  .btn.primary{background:linear-gradient(135deg,var(--amber),#d99a1f);color:#1c1406;border-color:transparent;box-shadow:0 6px 24px rgba(242,180,48,.25)}
+  .btn.primary:hover{box-shadow:0 8px 30px rgba(242,180,48,.4)}
+  .btn.ghost{background:transparent}
+  @media(max-width:820px){nav.links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 64px;text-align:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--amber-deep);background:rgba(242,180,48,.08);
+    color:var(--amber);border-radius:999px;padding:6px 16px;font-size:12.5px;font-weight:700;letter-spacing:.06em;
+  }
+  .pill .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{
+    font-size:clamp(34px,5.4vw,58px);line-height:1.2;font-weight:800;margin:26px auto 18px;max-width:820px;
+    background:linear-gradient(120deg,#fff 30%,var(--amber2) 70%,var(--amber));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{color:var(--muted);font-size:18px;max-width:680px;margin:0 auto 36px}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero .meta{margin-top:22px;color:var(--faint);font-size:13px}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:26px 0 70px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+  .stat b{display:block;font-size:26px;color:var(--amber)}
+  .stat span{color:var(--muted);font-size:13px}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0}
+  .sec-head{max-width:640px;margin-bottom:38px}
+  .sec-head .kick{color:var(--amber);font-size:12.5px;font-weight:800;letter-spacing:.16em}
+  .sec-head h2{font-size:clamp(24px,3.4vw,36px);margin:10px 0 12px}
+  .sec-head p{color:var(--muted)}
+
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:960px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.g3,.g4{grid-template-columns:1fr}}
+
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    transition:transform .18s,border-color .18s,box-shadow .18s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    background:var(--amber-deep);border:1px solid rgba(242,180,48,.25);margin-bottom:14px;
+  }
+  .card h3{font-size:16.5px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;padding:28px 24px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .step::before{
+    counter-increment:step;content:counter(step,arabic-indic);
+    position:absolute;top:-16px;right:20px;width:34px;height:34px;border-radius:10px;
+    background:var(--amber);color:#1c1406;font-weight:800;display:grid;place-items:center;font-size:15px;
+    border:3px solid var(--bg);
+  }
+  .step h3{margin:8px 0 8px;font-size:15.5px}
+  .step p{color:var(--muted);font-size:13.5px}
+
+  /* platforms */
+  .plats{display:flex;flex-wrap:wrap;gap:10px}
+  .plat{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;font-size:13.5px;color:var(--muted);font-weight:600}
+  .plat b{color:var(--ink)}
+
+  /* update feed */
+  .feed{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    background:linear-gradient(120deg,rgba(242,180,48,.1),var(--card));
+    border:1px solid var(--amber-deep);border-radius:var(--radius);padding:24px 28px;
+  }
+  .feed .ver{font-size:30px;font-weight:800;color:var(--amber)}
+  .feed .notes{color:var(--muted);font-size:14px;max-width:520px}
+  .feed .btn{white-space:nowrap}
+
+  /* faq */
+  details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;overflow:hidden}
+  summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::after{content:"+";color:var(--amber);font-size:20px;font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 22px 18px;color:var(--muted);font-size:14px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint);font-size:13px;text-align:center}
+  footer b{color:var(--muted)}
+  .ltr{direction:ltr;unicode-bidi:embed}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><span class="dot"></span>RENOTECH <small>RenoBNR</small></div>
+    <nav class="links">
+      <a href="#features">المزايا</a>
+      <a href="#workflow">طريقة العمل</a>
+      <a href="#platforms">المنصات</a>
+      <a href="#updates">التحديثات</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <a class="btn primary" href="app/RenoBNR.exe">تحميل البرنامج</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="pill"><span class="pulse"></span> الإصدار <span id="heroVer">2026.2</span> — متاح الآن</span>
+    <h1>محطة برمجة وحدات رأس السيارات،<br/>مصممة لفنيي المحترفين</h1>
+    <p class="lead">
+      RenoBNR يجمع بين سرعة التنفيذ على طاولة العمل وموثوقية التحقق:
+      ربط فوري عبر USB وWiFi، خدمات المنصات المعتمدة، واستعادة آمنة —
+      مع تحديثات لحظية من قناة GitHub مستقرة لا تتأثر بقيود الاستضافة المجانية.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="app/RenoBNR.exe">⬇ تنزيل RenoBNR 2026.2</a>
+      <a class="btn ghost" href="#updates">آخر التحديثات</a>
+    </div>
+    <p class="meta">Windows 10/11 · 64-bit · حساب مرخّص عبر Firebase · حجم الملف ~12 MB</p>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><b id="stTools">25+</b><span>أداة وخدمة مدمجة</span></div>
+    <div class="stat"><b>2</b><span>قنوات ربط: USB وWiFi</span></div>
+    <div class="stat"><b>SHA-256</b><span>تحقق إجباري من كل تحديث</span></div>
+    <div class="stat"><b id="stVer">2026.2</b><span>الإصدار الحالي</span></div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="sec-head">
+      <div class="kick">المزايا</div>
+      <h2>كل ما تحتاجه على طاولة العمل — في واجهة واحدة</h2>
+      <p>واجهة جديدة بالكامل: داكنة، سريعة، ومنظمة حسب سير عمل الفني اليومي.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="ico">⚡</div><h3>تشغيل أسرع</h3><p>واجهة مُعاد بناؤها من الصفر مع تحميل كسول للصفحات، إقلاع أسرع، وتجربة تنقل فورية بين الأقسام.</p></div>
+      <div class="card"><div class="ico">📶</div><h3>USB وWiFi معاً</h3><p>اكتشاف تلقائي للأجهزة، تحويل ADB لاسلكي بضغطة زر، ودعم الاتصالات الثابتة بشبكة الورشة.</p></div>
+      <div class="card"><div class="ico">🛡</div><h3>تحقق قبل التنفيذ</h3><p>كل عملية حساسة تعرض ملخص الجهاز — العلامة، الطراز، الرقم التسلسلي، وإصدار أندرويد — قبل أي تغيير.</p></div>
+      <div class="card"><div class="ico">🔄</div><h3>تحديثات Delta</h3><p>يُحمَّل الملف المتغيّر فقط من GitHub مع تحقق SHA-256، ثم يُستبدل البرنامج ويُعاد تشغيله تلقائياً.</p></div>
+      <div class="card"><div class="ico">🏭</div><h3>خدمات المنصات</h3><p>أدوات مخصصة لـ Geely (UDS / Android 9 / الكوكبيت) وJetour IHU وMTK وغيرها من المنصات الصينية.</p></div>
+      <div class="card"><div class="ico">🧰</div><h3>مركز أدوات موحد</h3><p>جميع الأدوات مصنفة في شبكة واحدة: استرداد، صيانة، بريمج، ومراقبة — بدل التنقل بين نوافذ مبعثرة.</p></div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section id="workflow">
+    <div class="sec-head">
+      <div class="kick">طريقة العمل</div>
+      <h2>من الاتصال إلى التنفيذ في ثلاث خطوات</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>سجّل دخولك</h3><p>حسابك المرخّص مرتبط بجهازك (HWID). الدخول يتم مرة واحدة وتُحفظ بياناتك مشفّرة على جهازك فقط.</p></div>
+      <div class="step"><h3>وصّل الجهاز</h3><p>أدخل الشاحن أو فعّل ADB WiFi من «الأجهزة». البرنامج يكتشف الجهاز ويعرض بياناته كاملة فوراً.</p></div>
+      <div class="step"><h3>نفّذ من مركز الأدوات</h3><p>اختر المنصة أو الخدمة المطلوبة من الشبكة الموحدة، راجع ملخص الجهاز، ثم نفّذ بثقة.</p></div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section id="platforms">
+    <div class="sec-head">
+      <div class="kick">التغطية</div>
+      <h2>منصات وخدمات مدعومة</h2>
+    </div>
+    <div class="plats">
+      <span class="plat"><b>Geely</b> — UDS · Android 9 · Cockpit · Live Data</span>
+      <span class="plat"><b>Jetour</b> — IHU Coding · T2 ADB</span>
+      <span class="plat"><b>MTK</b> — Firmware Tools</span>
+      <span class="plat"><b>عام</b> — Debloat · Scrcpy · Terminal</span>
+      <span class="plat"><b>استرداد</b> — Supermax · Dashing · Factory Reset</span>
+      <span class="plat"><b>اتصال</b> — USB · WiFi ADB · Fastboot</span>
+    </div>
+  </section>
+
+  <!-- UPDATES -->
+  <section id="updates">
+    <div class="sec-head">
+      <div class="kick">التحديثات</div>
+      <h2>قناة إصدار مستقرة لا تنقطع</h2>
+      <p>انتقلنا لاستضافة التحديثات على GitHub لتفادي قيود Firebase المجانية على الملفات الكبيرة.</p>
+    </div>
+    <div class="feed">
+      <div>
+        <div class="ver" id="feedVer">v2026.2</div>
+        <div class="notes" id="feedNotes">جارٍ جلب آخر إصدار من قناة GitHub…</div>
+      </div>
+      <a class="btn" id="feedManifest" href="app/manifest.json" target="_blank" rel="noopener">عرض manifest.json</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <div class="kick">الأسئلة الشائعة</div>
+      <h2>كل ما تريد معرفته</h2>
+    </div>
+    <details><summary>هل أحتاج إلى اتصال إنترنت دائم؟</summary><p>فقط عند تسجيل الدخولاً أو عند فحص التحديثات. العمليات على الجهاز تتم محلياً بالكامل.</p></details>
+    <details><summary>ماذا لو تعذّر تحميل تحديث؟</summary><p>القناة الأساسية الآن GitHub. إن تعذّر الوصول جرّب VPN أو راجع «التحديثات» داخل البرنامج — سيتم عرض سبب الفشل بدقة.</p></details>
+    <details><summary>هل تحديثاتي آمنة؟</summary><p>نعم — كل ملف يُحمّل يُتحقق من بصمة SHA-256 قبل استبداله، وأي اختلاف يُرفض تلقائياً.</p></details>
+    <details><summary>هل البرنامج مرتبط بجهاز واحد؟</summary><p>نعم، كل رخصة مرتبطة ببصمة جهازك (HWID). يمكنك طلب إعادة الربط من الإدارة عند تغيير الجهاز.</p></details>
+    <details><summary>أين تُحفظ ملفاتي وأدواتي؟</summary><p>كل شيء داخل مجلد البرنامج — لا حاجة لصلاحيات مسؤول، ويعمل من فلاشة USB مباشرة.</p></details>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>RENOTECH RenoBNR</b> © 2026 Amine BNR · ChinaCars Division — جميع الحقوق محفوظة</p>
+    <p style="margin-top:6px">المستودع: <a class="ltr" href="https://github.com/aminebnr-wq/RenoBNR">github.com/aminebnr-wq/RenoBNR</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MANIFEST = "https://raw.githubusercontent.com/aminebnr-wq/RenoBNR/main/docs/app/manifest.json";
+  fetch(MANIFEST, {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(m){
+      if(m && m.version){
+        document.getElementById("heroVer").textContent = m.version;
+        document.getElementById("feedVer").textContent = "v" + m.version;
+        document.getElementById("stVer").textContent = m.version;
+        if(m.notes) document.getElementById("feedNotes").textContent = m.notes;
+        if(m.files) document.getElementById("stTools").textContent = "12+";
+      }
+    })
+    .catch(function(){
+      document.getElementById("feedNotes").textContent = "تعذر جلب بيانات الإصدار — القناة: GitHub raw (docs/app/manifest.json)";
+    });
+})();
+</script>
+</body>
+</html>

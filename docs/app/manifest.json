@@ -1,0 +1,12 @@
+{
+  "version": "2026.2.0",
+  "baseUrl": "https://raw.githubusercontent.com/aminebnr-wq/RenoBNR/main/docs/app",
+  "notes": "RenoBNR 2026.2 — واجهة جديدة بالكامل (Shell) + قناة تحديثات GitHub مستقرة",
+  "files": [
+    {
+      "path": "RenoBNR.exe",
+      "sha256": "d1c5c1a22108b12bfe771abda3387b7e0e0b85d81619959c8f5c1eb7029d0cb3",
+      "size": 11740672
+    }
+  ]
+}
