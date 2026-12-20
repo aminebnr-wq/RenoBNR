@@ -7,6 +7,31 @@
       "path": "RenoBNR.exe",
       "sha256": "d1c5c1a22108b12bfe771abda3387b7e0e0b85d81619959c8f5c1eb7029d0cb3",
       "size": 11740672
+    },
+    {
+      "path": "System.Buffers.dll",
+      "sha256": "accccfbe45d9f08ffeed9916e37b33e98c65be012cfff6e7fa7b67210ce1fefb",
+      "size": 20856
+    },
+    {
+      "path": "System.Memory.dll",
+      "sha256": "8e76318e8b06692abf7dab1169d27d15557f7f0a34d36af6463eff0fe21213c7",
+      "size": 141184
+    },
+    {
+      "path": "System.Numerics.Vectors.dll",
+      "sha256": "1d3ef8698281e7cf7371d1554afef5872b39f96c26da772210a33da041ba1183",
+      "size": 115856
+    },
+    {
+      "path": "System.Resources.Extensions.dll",
+      "sha256": "32f968d6bc2b47f4bc1ea47e75011d0d84580fef49538b47feef13658e943647",
+      "size": 54144
+    },
+    {
+      "path": "System.Runtime.CompilerServices.Unsafe.dll",
+      "sha256": "66409f670315afe8610f17a4d3a1ee52d72b6a46c544cec97544e8385f90ad74",
+      "size": 16768
     }
   ]
 }
