@@ -51,7 +51,10 @@ dotnet build RenoBNR.Next.csproj -c Release
 6. **الاختبارات**: اختبر على جهاز حقيقي: دخول Firebase، فحص الأجهزة USB/WiFi، كل أداة في ToolCatalog، التحديث end-to-end.
 
 ### ب) الموقع والاستضافة
-7. **تفعيل GitHub Pages**: المستودع يستخدم مجلد `docs/` — فعّل Pages يدوياً: Settings → Pages → Source: Deploy from a branch → Branch: main /docs. بعدها يعمل الموقع على `https://aminebnr-wq.github.io/RenoBNR/`.
+7. **المستودع خاص (Private) حالياً — يجب تحويله إلى Public**: تحقق 2026-12-20: `github.com/aminebnr-wq/RenoBNR` يرجع 404 للزوار و`raw.githubusercontent.com` لا يعمل بدون توكن، لذلك قناة التحديثات والموقع لن يعملا للجمهور حتى تحويل المستودع إلى Public:
+   - GitHub → Repo → Settings → General → Danger Zone → Change visibility → Public.
+   - بعدها فعّل Pages: Settings → Pages → Source: Deploy from a branch → Branch: main /docs → الموقع على `https://aminebnr-wq.github.io/RenoBNR/`.
+   - بديل إن أردت إبقاءه خاصاً: انقل `docs/` إلى Vercel/Netlify (يعملان مع المستودعات الخاصة) وغيّر `GitHubManifestUrl` في `FirebaseAuthService.cs` و`manifest.json baseUrl` إلى الدومين الجديد.
 8. **Firebase**: أبقِ Firebase للاستضافة الحالية `renotech-c03a8.web.app` (الموقع القديم ما زال يعمل) وللمصادقة/التراخيص — لا تغيّر `firebase-license.json`.
    - عند الحاجة للنقل إلى Vercel: انشر مجلد `_gh/RenoBNR` (أو docs/) كموقع static.
 9. **الحد الأقصى لملف GitHub Pages**: ملف ~100MB مسموح؛ RenoBNR.exe ~12MB جيد. تنبيه: GitHub يرفض ملفات >100MB في git عادي — لا ترفع ملفات `Apps/` الضخمة للمستودع.
